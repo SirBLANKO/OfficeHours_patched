@@ -140,7 +140,7 @@ http://localhost:3000/bookings/2/cancel
 
 On the hosted patched site, opening the transfer link `/bookings/1/transfer?email=nico@campus.edu` while signed in as Lea shows "Method Not Allowed", and the booking stays hers. Nico still gets "Not allowed" when he tries to open it. The cancel link is blocked the same way. The login cookie is sent with `SameSite=Lax`, and Cancel and Transfer on the booking page are now buttons that use POST.
 
-## Normal functionality checks:
+## Normal functionality tests:
 
 | Test | Actual result |
 |---|---|
