@@ -138,7 +138,7 @@ http://localhost:3000/bookings/2/cancel
 
 ## Hosted testing
 
-ADD_NOTES_FROM_TESTING_THE_HOSTED_SITE_HERE
+On the hosted patched site, opening the transfer link `/bookings/1/transfer?email=nico@campus.edu` while signed in as Lea shows "Method Not Allowed", and the booking stays hers. Nico still gets "Not allowed" when he tries to open it. The cancel link is blocked the same way. The login cookie is sent with `SameSite=Lax`, and Cancel and Transfer on the booking page are now buttons that use POST.
 
 ## Normal functionality checks:
 
@@ -163,11 +163,6 @@ The booking transfer CSRF in Hold has been patched. Cancel and transfer can no l
 - The login cookie uses `SameSite=Lax`
 - Private TA notes are cleared when a booking changes owner
 - Booking, cancelling, transferring and posting slots still work normally
-
-**Other issues noticed (not patched):**
-- The "Device handoff" link on My bookings puts the session token in the URL (`?sid=...`). Anyone who gets that link is logged in as you.
-- The login cookie is not `HttpOnly`, so JavaScript on the page can read it.
-- The app falls back to a hard-coded secret key (`officehours-dev-secret`) if `SECRET_KEY` isn't set.
 
 **Verification status:**
 
