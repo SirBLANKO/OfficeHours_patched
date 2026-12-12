@@ -10,8 +10,6 @@
 
 ## Steps to reproduce
 
-Use an isolated copy of the original application with a fresh demo database. These steps change a demo booking's owner.
-
 1. Install the dependencies and start the original application:
 
    ```bash
@@ -202,8 +200,6 @@ The tests use temporary SQLite databases and synthetic accounts.
 | Session token supplied in a URL | Did not authenticate the requester or override their cookie. |
 | Expired or logged-out session replay | Did not authenticate the requester. |
 | Login throttling and oversized requests | Returned HTTP 429 and HTTP 413 respectively. |
-
-All 13 automated regression tests passed. Python syntax checks and dependency consistency checks also passed.
 
 ## Hosted testing
 
