@@ -6,7 +6,7 @@
 
 **Impact:** A student (Nico) can send another student (Lea) a link. If Lea clicks it while she is signed in, her booking is moved to Nico without her knowing. Nico can then open the booking and read Lea's private TA note, which has the release code HOLD-2291.
 
-**Live Demo:** ADD_YOUR_HOSTED_URL_HERE
+**Live Demo:** https://officehours-patched-dst0.onrender.com
 
 ## Steps to reproduce:
 
