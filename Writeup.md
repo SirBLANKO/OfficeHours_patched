@@ -23,9 +23,9 @@
 
 **Observed behavior before the patch:**
 
-![Before patch screenshot 1](ADD_SCREENSHOT_URL_HERE)
+![Before patch screenshot 1](before-1.png)
 
-![Before patch screenshot 2](ADD_SCREENSHOT_URL_HERE)
+![Before patch screenshot 2](before-2.png)
 
 Before the patch, opening the transfer link as Lea moved booking 1 to Nico. Nico could then see "Release code HOLD-2291" on the booking page. Opening `/bookings/2/cancel` as Lea also cancelled her other booking.
 
@@ -108,9 +108,9 @@ Cancel and transfer now only accept POST, so opening a link gets "405 Method Not
 
 **Observed behavior after the patch:**
 
-![After patch screenshot 1](ADD_SCREENSHOT_URL_HERE)
+![After patch screenshot 1](after-1.png)
 
-![After patch screenshot 2](ADD_SCREENSHOT_URL_HERE)
+![After patch screenshot 2](after-2.png)
 
 After the patch, opening the transfer link as Lea shows "Method Not Allowed" and the booking stays hers. Lea can still use the Transfer button on the booking page, and when she does, Nico gets the slot but not the private note.
 
