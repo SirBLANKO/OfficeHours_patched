@@ -32,14 +32,6 @@ Use an isolated copy of the original application with a fresh demo database. The
 7. In a separate browser session, sign in as `nico@campus.edu` using `campus123`.
 8. Open the transferred booking. The private note originally intended for Lea is visible to Nico.
 
-To demonstrate the cross-site scenario, place the transfer URL in a link on a separate local test page, then follow it while signed in as Lea:
-
-```html
-<a href="http://localhost:3000/bookings/BOOKING_ID/transfer?email=nico%40campus.edu">
-  View office-hours information
-</a>
-```
-
 The attacker needs a student account and the target booking ID, but does not need the victim's password or session token.
 
 **Expected behavior:** Visiting a link should not transfer or cancel a booking. A transfer should require an authorized form submission, and the previous student's private note should not become visible to the recipient.
@@ -191,30 +183,7 @@ Transferring to the same student leaves the booking and note unchanged. Transfer
 
 **Observed behavior after the patch:** GET and HEAD requests to the transfer and cancellation routes return HTTP 405. POST requests with missing or incorrect CSRF tokens return HTTP 400. Authorized transfers still work, but the recipient cannot see the previous student's private note.
 
-## Additional security changes
-
-The patched repository also includes:
-
-- Removal of the device-handoff link and authentication through the `sid` query parameter.
-- HttpOnly and SameSite=Lax cookies, with Secure enabled by default for HTTPS.
-- A server-side session lifetime of 14 days.
-- Logout cleanup that prevents the authentication cookie from being restored.
-- Booking access and cancellation restricted to the student owner or the TA assigned to the slot.
-- Explicit demo seeding with operator-supplied passwords instead of automatic creation of accounts with published passwords.
-- A required deployment secret instead of a built-in fallback.
-- Login and registration throttling, request-size limits, and security response headers.
-- Safer Docker defaults and updated dependencies.
-
-The TA authorization change assumes that TAs manage their own slots rather than acting as department-wide administrators.
-
 ## Verification
-
-Run the regression suite from the patched application folder:
-
-```bash
-python -m unittest -v
-python -m pip check
-```
 
 The tests use temporary SQLite databases and synthetic accounts.
 
